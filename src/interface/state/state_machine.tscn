@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://chhq0c5hk154j"]
+
+[ext_resource type="Script" uid="uid://dflqex7e1gxbv" path="res://interface/state/state_machine.gd" id="1_m6s3w"]
+
+[node name="SuspectState" type="Node2D" unique_id=79963160]
+script = ExtResource("1_m6s3w")

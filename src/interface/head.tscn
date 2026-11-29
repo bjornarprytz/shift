@@ -89,7 +89,7 @@ script = ExtResource("3_dm2nd")
 sweat_particles = NodePath("Sweat")
 
 [node name="Sweat" type="CPUParticles2D" parent="Nose" unique_id=173494131]
-position = Vector2(1, 33)
+position = Vector2(1, 14)
 emitting = false
 amount = 2
 texture = ExtResource("3_aoua1")
@@ -112,7 +112,7 @@ script = ExtResource("3_dm2nd")
 sweat_particles = NodePath("Sweat")
 
 [node name="Sweat" type="CPUParticles2D" parent="EarR" unique_id=2082237220]
-position = Vector2(55, 0)
+position = Vector2(-9, 0)
 emitting = false
 amount = 2
 texture = ExtResource("3_aoua1")
@@ -136,7 +136,7 @@ script = ExtResource("3_dm2nd")
 sweat_particles = NodePath("Sweat")
 
 [node name="Sweat" type="CPUParticles2D" parent="EarL" unique_id=2028660218]
-position = Vector2(-52, 0)
+position = Vector2(10, 0)
 emitting = false
 amount = 2
 texture = ExtResource("3_aoua1")

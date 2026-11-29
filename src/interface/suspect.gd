@@ -15,6 +15,8 @@ var name_tag_tween:Tween
 
 var part: CanvasItem
 
+var is_in_focus: bool
+
 var target_pos: Vector2 = Vector2.INF
 var bob_tween: Tween
 
@@ -28,8 +30,8 @@ func apply_appearance(appearance: Appearance):
 	head.apply_appearance(profile.appearance)
 	body.apply_appearance(profile.appearance)
 	position.y -= appearance.height_variation
-	if (has_node("%NameLabel")):
-		%NameLabel.text = appearance.last_name
+	if (has_node("%NameTag")):
+		%NameTag.hydrate(self)
 	
 
 func _process(delta: float) -> void:
@@ -86,13 +88,15 @@ func renerve() -> void:
 
 func _show_tag():
 	var name_tag = %NameTag
+	if (name_tag.visible == true && name_tag.scale.y > .27):
+		return
 	if (name_tag_tween != null):
 		name_tag_tween.stop()
 	
 	name_tag.show()
 	name_tag.scale.y = 0.0
 	name_tag_tween = create_tween()
-	name_tag_tween.tween_property(name_tag, "scale:y", .5, .3)
+	name_tag_tween.tween_property(name_tag, "scale:y", .3, .3)
 
 func _hide_tag():
 	var name_tag = %NameTag
@@ -114,4 +118,5 @@ func _on_control_mouse_entered() -> void:
 
 func _on_control_mouse_exited() -> void:
 	hover.emit(self, false)
-	_hide_tag()
+	if (!is_in_focus):
+		_hide_tag()

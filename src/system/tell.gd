@@ -83,3 +83,9 @@ static func _possible_effect(p: Part) -> Array[Effect]:
 		Part.MOUTH:
 			return [Effect.TWITCH]	
 	return []
+
+func _to_string() -> String:
+	var partAsString = str(Part.keys()[part])
+	var effectAsString = str(Effect.keys()[effect])
+
+	return "%s, %s" % [partAsString, effectAsString]

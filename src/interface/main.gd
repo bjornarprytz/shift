@@ -21,21 +21,31 @@ extends Node2D
 var focus_tween: Tween
 
 var guilty: Suspect
+var current_focus: Suspect
 
 func _on_focus_changed(s: Suspect):
+	if (current_focus != null):
+		current_focus.is_in_focus = false
+	current_focus = s
+	if (current_focus != null):
+		current_focus.is_in_focus = true
 	if (focus_tween != null):
 		focus_tween.stop()
 	
-	focus_ui.load(s)
+	focus_ui.hydrate(s, guilty)
 	
 	var target_pos = (s.head.global_position + (Vector2.DOWN * 40.0)) if s != null else Vector2(640.0, 360.0)
 	var target_zoom = Vector2.ONE * 3 if s != null else Vector2.ONE
 	var target_detective_alpha = 0.0 if s != null else .4
+	var target_ui_alpha = 1.0 if s != null else .0
+	var callback = detective.hide if s != null else detective.show
 	
 	focus_tween = create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CIRC)
 	focus_tween.tween_property(camera, "global_position", target_pos, .5)
 	focus_tween.tween_property(camera, "zoom", target_zoom, .5)
 	focus_tween.tween_property(detective, "modulate:a", target_detective_alpha, .1)
+	focus_tween.tween_property(focus_ui, "modulate:a", target_ui_alpha, .1)
+	focus_tween.tween_callback(callback)
 
 func _process(delta: float) -> void:
 	spotlight.global_position = get_global_mouse_position()
