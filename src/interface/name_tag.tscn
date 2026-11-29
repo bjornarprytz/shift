@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://12de5e032uty"]
+
+[ext_resource type="Script" uid="uid://bs3jguxkxrdb6" path="res://interface/name_tag.gd" id="1_32nxl"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=719467162]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -225.0
+offset_top = -212.0
+offset_right = 225.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_32nxl")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1696368100]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer" unique_id=1492957080]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="NameTag" type="RichTextLabel" parent="CenterContainer/GridContainer" unique_id=1702763436]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "Henry"
+fit_content = true
+autowrap_mode = 0
+
+[node name="LocationTag" type="RichTextLabel" parent="CenterContainer/GridContainer" unique_id=1354249121]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "TOS"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="HeightTag" type="RichTextLabel" parent="CenterContainer/GridContainer" unique_id=985191318]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "185"
+fit_content = true
+autowrap_mode = 0
+
+[node name="IdTag" type="RichTextLabel" parent="CenterContainer/GridContainer" unique_id=1423489063]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "5433"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2

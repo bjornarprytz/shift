@@ -1,6 +1,8 @@
 class_name Appearance
 extends Resource
 
+@export var last_name: String
+
 @export var eyebrows: Texture2D
 @export var hair_style_front: Texture2D
 @export var hair_style_back: Texture2D

@@ -8,6 +8,7 @@ custom_minimum_size = Vector2(45, 0)
 layout_mode = 3
 anchors_preset = 0
 size_flags_horizontal = 3
+mouse_filter = 2
 script = ExtResource("1_e2dtp")
 
 [node name="Head" parent="." unique_id=1211529537 instance=ExtResource("1_3csnv")]
@@ -23,6 +24,7 @@ offset_left = -38.333336
 offset_top = -75.333336
 offset_right = 41.0
 offset_bottom = -16.333336
+mouse_filter = 2
 
 [node name="EarSelect1" type="ColorRect" parent="Head" unique_id=1440859041]
 unique_name_in_owner = true
@@ -32,6 +34,7 @@ offset_left = -70.66667
 offset_top = -19.333336
 offset_right = -47.333336
 offset_bottom = 25.0
+mouse_filter = 2
 
 [node name="EarSelect2" type="ColorRect" parent="Head" unique_id=1527343637]
 unique_name_in_owner = true
@@ -41,6 +44,7 @@ offset_left = 51.0
 offset_top = -19.333336
 offset_right = 71.33333
 offset_bottom = 25.0
+mouse_filter = 2
 
 [node name="NoseSelect" type="ColorRect" parent="Head" unique_id=177670239]
 unique_name_in_owner = true
@@ -50,6 +54,7 @@ offset_left = -12.000015
 offset_top = 10.333328
 offset_right = 12.6666565
 offset_bottom = 33.66667
+mouse_filter = 2
 
 [connection signal="gui_input" from="Head/HairSelect" to="." method="_on_hair_select_gui_input"]
 [connection signal="mouse_entered" from="Head/HairSelect" to="." method="_on_hair_select_mouse_entered"]

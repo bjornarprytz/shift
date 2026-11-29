@@ -16,14 +16,20 @@ extends Node2D
 @onready var detective_target_pos: Node2D = %Detective_target_pos
 @onready var detective_back_target_pos: Node2D = %DetectiveBack_target_pos
 
+@onready var focus_ui: FocusUI = %FocusUI
+
 var focus_tween: Tween
+
+var guilty: Suspect
 
 func _on_focus_changed(s: Suspect):
 	if (focus_tween != null):
 		focus_tween.stop()
 	
-	var target_pos = s.head.global_position if s != null else Vector2(640.0, 360.0)
-	var target_zoom = Vector2.ONE * 3.5 if s != null else Vector2.ONE
+	focus_ui.load(s)
+	
+	var target_pos = (s.head.global_position + (Vector2.DOWN * 40.0)) if s != null else Vector2(640.0, 360.0)
+	var target_zoom = Vector2.ONE * 3 if s != null else Vector2.ONE
 	var target_detective_alpha = 0.0 if s != null else .4
 	
 	focus_tween = create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CIRC)
@@ -47,6 +53,8 @@ func _load_suspects() -> Array[Suspect]:
 		s.push_back(new_sus)
 		i += 1
 	
+	guilty = s.pick_random()
+	
 	return s
 
 func _get_suspects() -> Array[Suspect]:
@@ -65,7 +73,8 @@ func _get_lineup_pos() -> Array[Node2D]:
 
 func _ready() -> void:
 	_load_suspects()
-	detective.clickable.hide()
+	
+	detective.head.is_free_look = true
 
 func _on_left_button_pressed() -> void:
 	print("Pressed left button")
@@ -98,5 +107,12 @@ func _action_scene():
 	detective_back.walk_to(detective_back_target_pos.global_position)
 	
 	_suspects_enter()
-	
-	
+
+func _on_focus_ui_cancel() -> void:
+	_on_focus_changed(null)
+
+
+func _on_focus_ui_gui_input(event: InputEvent) -> void:
+	if (event.is_action_pressed("ui_cancel")):
+		print("Cancel")
+		_on_focus_changed(null)

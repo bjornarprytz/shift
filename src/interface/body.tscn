@@ -9,6 +9,7 @@ script = ExtResource("1_mf5h4")
 
 [node name="Neck" type="ColorRect" parent="." unique_id=556696610]
 unique_name_in_owner = true
+show_behind_parent = true
 light_mask = 0
 offset_left = -10.0
 offset_top = -218.0

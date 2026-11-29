@@ -2,14 +2,16 @@ class_name Suspect
 extends Node2D
 
 signal focus(sus: Suspect)
+signal hover(sus: Suspect, on:bool)
 
 @export var suspect_name: String = ["J", "S", "D", "G", "C", "L"].pick_random()
 @export var walk_speed: float = 400.0
 @export var profile: Profile = Profile.new()
 
-@onready var clickable: Control = %Control
 @onready var body: Body = %Body
 @onready var head: Head = %Head
+
+var name_tag_tween:Tween
 
 var part: CanvasItem
 
@@ -25,6 +27,10 @@ func apply_appearance(appearance: Appearance):
 	profile.appearance = appearance
 	head.apply_appearance(profile.appearance)
 	body.apply_appearance(profile.appearance)
+	position.y -= appearance.height_variation
+	if (has_node("%NameLabel")):
+		%NameLabel.text = appearance.last_name
+	
 
 func _process(delta: float) -> void:
 	if (target_pos != Vector2.INF and target_pos != global_position):
@@ -53,12 +59,7 @@ func walk_to(target_global: Vector2, offset: float=-1.0):
 	bob_tween.tween_interval(offset)
 	bob_tween.set_loops()
 	bob_tween.tween_property(body, "position:y", -bob_height, 0.1).as_relative()
-	bob_tween.set_parallel()
-	bob_tween.tween_property(head, "position:y", -bob_height, 0.1).as_relative()
-	bob_tween.set_parallel(false)
 	bob_tween.tween_property(body, "position:y", bob_height, 0.1).as_relative()
-	bob_tween.set_parallel(true)
-	bob_tween.tween_property(head, "position:y", bob_height, 0.1).as_relative()
 	bob_tween.play()
 
 func unnerve() -> void:
@@ -83,7 +84,34 @@ func renerve() -> void:
 		for p in parts:
 			p.stop_tell(t)
 
+func _show_tag():
+	var name_tag = %NameTag
+	if (name_tag_tween != null):
+		name_tag_tween.stop()
+	
+	name_tag.show()
+	name_tag.scale.y = 0.0
+	name_tag_tween = create_tween()
+	name_tag_tween.tween_property(name_tag, "scale:y", .5, .3)
+
+func _hide_tag():
+	var name_tag = %NameTag
+	if (name_tag_tween != null):
+		name_tag_tween.stop()
+	
+	name_tag_tween = create_tween()
+	name_tag_tween.tween_property(name_tag, "scale:y", 0.0, .3)
+	name_tag_tween.tween_callback(name_tag.hide)
+	
 
 func _on_control_gui_input(event: InputEvent) -> void:
-	if (event is InputEventMouseButton and event.is_pressed()):
+	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT  and event.is_pressed()):
 		focus.emit(self)
+
+func _on_control_mouse_entered() -> void:
+	hover.emit(self, true)
+	_show_tag()
+
+func _on_control_mouse_exited() -> void:
+	hover.emit(self, false)
+	_hide_tag()
