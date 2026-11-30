@@ -4,10 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://401m82415u77" path="res://interface/body.tscn" id="2_p6wng"]
 [ext_resource type="PackedScene" uid="uid://cvteitlb0lvqu" path="res://interface/head.tscn" id="3_bn58s"]
 [ext_resource type="PackedScene" uid="uid://12de5e032uty" path="res://interface/name_tag.tscn" id="4_u27fx"]
+[ext_resource type="PackedScene" uid="uid://chhq0c5hk154j" path="res://interface/state/state_machine.tscn" id="5_u27fx"]
+[ext_resource type="Script" uid="uid://4ml1uht3tkka" path="res://interface/state/idle.gd" id="6_fk6ea"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gwkry"]
 radius = 16.0
 height = 78.0
+
+[sub_resource type="Resource" id="Resource_fk6ea"]
+script = ExtResource("6_fk6ea")
+metadata/_custom_type_script = "uid://4ml1uht3tkka"
 
 [node name="Suspect" type="Node2D" unique_id=1999595215]
 script = ExtResource("1_l3hxl")
@@ -53,6 +59,11 @@ grow_horizontal = 1
 grow_vertical = 1
 scale = Vector2(0.3, 0.3)
 pivot_offset_ratio = Vector2(0, 1)
+
+[node name="SuspectState" parent="." unique_id=79963160 node_paths=PackedStringArray("sus") instance=ExtResource("5_u27fx")]
+unique_name_in_owner = true
+sus = NodePath("..")
+idle_state = SubResource("Resource_fk6ea")
 
 [connection signal="gui_input" from="Control" to="." method="_on_control_gui_input"]
 [connection signal="mouse_entered" from="Control" to="." method="_on_control_mouse_entered"]

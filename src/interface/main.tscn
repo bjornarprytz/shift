@@ -4,13 +4,59 @@
 [ext_resource type="Texture2D" uid="uid://cldc5j0of2ebi" path="res://assets/img/background_lineup.png" id="2_8pnea"]
 [ext_resource type="Resource" uid="uid://c6b57keyak0y5" path="res://data/appearance_variations.tres" id="2_l14rc"]
 [ext_resource type="PackedScene" uid="uid://cy3hql7hrfrm5" path="res://interface/character_creation.tscn" id="3_spusx"]
+[ext_resource type="Script" uid="uid://by7c6dff768id" path="res://system/tell_variations.gd" id="3_xq1bj"]
 [ext_resource type="Texture2D" uid="uid://bm5c5ijvmgakx" path="res://assets/img/wall-tile.png" id="4_dyb18"]
 [ext_resource type="PackedScene" uid="uid://cqc5rqri2mg4c" path="res://interface/focus_ui.tscn" id="4_frosj"]
+[ext_resource type="Script" uid="uid://5lehi31tm2a8" path="res://system/tells/blush_cheeks.gd" id="5_4c1bg"]
 [ext_resource type="PackedScene" uid="uid://nt5v8iqch6ay" path="res://interface/spotlight.tscn" id="5_bab4p"]
+[ext_resource type="Script" uid="uid://dhf585dkb4hav" path="res://system/tells/blush_ears.gd" id="6_4ftix"]
 [ext_resource type="Script" uid="uid://dpdtdmp3x1vf5" path="res://system/profile.gd" id="6_rirh5"]
+[ext_resource type="Script" uid="uid://cc4pcw8jiuueo" path="res://system/tells/blush_face.gd" id="7_mxn5q"]
 [ext_resource type="Script" uid="uid://dssgm41f4i7vy" path="res://system/tell.gd" id="7_spusx"]
+[ext_resource type="Script" uid="uid://bp074caeqs8t4" path="res://system/tells/blush_nose.gd" id="8_wufmn"]
+[ext_resource type="Script" uid="uid://4exymvm0nlu8" path="res://system/tells/cry.gd" id="9_0gtx0"]
 [ext_resource type="PackedScene" uid="uid://bjjo17a3usjs6" path="res://interface/suspect_back.tscn" id="9_d0hba"]
+[ext_resource type="Script" uid="uid://4cnh3xgysobb" path="res://system/tells/ear_sweat.gd" id="10_4lvvb"]
 [ext_resource type="PackedScene" uid="uid://603dforjdjd4" path="res://interface/detective.tscn" id="11_xq1bj"]
+[ext_resource type="Script" uid="uid://ndgqog47aw8k" path="res://system/tells/face_sweat.gd" id="11_y7o33"]
+[ext_resource type="Script" uid="uid://b8atpwja671sg" path="res://system/tells/cross_eyed.gd" id="12_4ftix"]
+
+[sub_resource type="Resource" id="Resource_dm2nd"]
+script = ExtResource("5_4c1bg")
+metadata/_custom_type_script = "uid://5lehi31tm2a8"
+
+[sub_resource type="Resource" id="Resource_aoua1"]
+script = ExtResource("6_4ftix")
+metadata/_custom_type_script = "uid://dhf585dkb4hav"
+
+[sub_resource type="Resource" id="Resource_yc5a3"]
+script = ExtResource("7_mxn5q")
+metadata/_custom_type_script = "uid://cc4pcw8jiuueo"
+
+[sub_resource type="Resource" id="Resource_i1gcu"]
+script = ExtResource("8_wufmn")
+metadata/_custom_type_script = "uid://bp074caeqs8t4"
+
+[sub_resource type="Resource" id="Resource_tmani"]
+script = ExtResource("9_0gtx0")
+metadata/_custom_type_script = "uid://4exymvm0nlu8"
+
+[sub_resource type="Resource" id="Resource_qouwn"]
+script = ExtResource("10_4lvvb")
+metadata/_custom_type_script = "uid://4cnh3xgysobb"
+
+[sub_resource type="Resource" id="Resource_57pg6"]
+script = ExtResource("11_y7o33")
+metadata/_custom_type_script = "uid://ndgqog47aw8k"
+
+[sub_resource type="Resource" id="Resource_mxn5q"]
+script = ExtResource("12_4ftix")
+metadata/_custom_type_script = "uid://b8atpwja671sg"
+
+[sub_resource type="Resource" id="Resource_frosj"]
+script = ExtResource("3_xq1bj")
+tells = Array[ExtResource("7_spusx")]([SubResource("Resource_dm2nd"), SubResource("Resource_aoua1"), SubResource("Resource_yc5a3"), SubResource("Resource_i1gcu"), SubResource("Resource_tmani"), SubResource("Resource_qouwn"), SubResource("Resource_57pg6"), SubResource("Resource_mxn5q")])
+metadata/_custom_type_script = "uid://by7c6dff768id"
 
 [sub_resource type="Resource" id="Resource_ipgly"]
 script = ExtResource("6_rirh5")
@@ -19,6 +65,7 @@ metadata/_custom_type_script = "uid://dpdtdmp3x1vf5"
 [node name="Main" type="Node2D" unique_id=199121168]
 script = ExtResource("1_loxbi")
 character_variations = ExtResource("2_l14rc")
+tells_variations = SubResource("Resource_frosj")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=657149999]
 

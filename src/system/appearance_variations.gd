@@ -10,6 +10,7 @@ extends Resource
 @export var skin_colors: Array[Color] = []
 @export var eye_colors: Array[Color] = []
 @export var hair_colors: Array[Color] = []
+@export var cheek_darkness_lower_bound: float = .5
 
 var names: Array[String] = [
 	"Blackwood", "Graves", "Vexley", "Crowe", "Nightshade", "Slyther", "Devious", "Cross", "Shadow", "Grimshaw", "Thorn", "Bloodworth", "Holloway", "Slick", "Venom", "Darkmore", "Sinister", "Voss", "Knives", "Lockwood", "Malice", "Rook", "Ashford", "Wicked", "Coldwell", "Blackthorn", "Sterling", "Harlow", "Decker", "Morrow", "Foxworth", "Crook", "Slade", "Nightingale", "Sable", "Gravesend", "Vandal", "Razor", "Grimwood", "Wraith"
@@ -25,6 +26,7 @@ func create_random_appearance() -> Appearance:
 	a.nose = noses.pick_random()
 	a.height_variation = randf_range(-10.0, 10.0)
 	
+	
 	a.hair_color = hair_colors.pick_random()
 	a.eye_color = eye_colors.pick_random()
 	a.skin_color = skin_colors.pick_random()
@@ -33,6 +35,7 @@ func create_random_appearance() -> Appearance:
 	
 	a.brow_angle = randf_range(-15.0, 15.0)
 	a.brow_height = randf_range(15.0, 30.0)
+	a.cheek_darkness = randf_range(cheek_darkness_lower_bound, 1.0)
 	
 	a.last_name = names.pick_random()
 	

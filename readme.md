@@ -46,7 +46,8 @@ Pick a character out of a shifty lineup
 
 ### Assets
 
-- Sweat drop
+- Iron bars
+- Stamp (GUILTY, NOT GUILTY)
 
 - Push release with `./scripts/push_release.sh`
 

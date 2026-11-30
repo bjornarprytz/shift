@@ -10,6 +10,7 @@ signal hover(sus: Suspect, on:bool)
 
 @onready var body: Body = %Body
 @onready var head: Head = %Head
+@onready var suspect_state: StateMachine = %SuspectState
 
 var name_tag_tween:Tween
 
@@ -22,8 +23,6 @@ var bob_tween: Tween
 
 func _ready() -> void:
 	body.set_breath(1.0, 4.0, 2.0, 2.0)
-	
-	profile.tells = Tell.random_set(randi_range(2, 5))
 
 func apply_appearance(appearance: Appearance):
 	profile.appearance = appearance
@@ -65,7 +64,10 @@ func walk_to(target_global: Vector2, offset: float=-1.0):
 	bob_tween.play()
 
 func unnerve() -> void:
-	head.is_free_look = false
+	suspect_state.push_state(RevealTellsState.new())
+	
+	return
+	
 	head.blink_timer.wait_time = 0.32
 	head.squint()
 	
@@ -76,7 +78,10 @@ func unnerve() -> void:
 			p.start_tell(t)
 
 func renerve() -> void:
-	head.is_free_look = true
+	suspect_state.pop_state()
+	
+	return
+	
 	head.blink_timer.wait_time = 1.0
 	head.unsquint()
 	

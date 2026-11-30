@@ -6,20 +6,24 @@ extends Node2D
 
 @onready var eye_r: Eye = %EyeR
 @onready var eye_l: Eye = %EyeL
-@onready var eyes: FacePart = %Eyes
+@onready var eyes: Node2D = %Eyes
 
-@onready var cheeks: FacePart = %Cheeks
+@onready var cheeks: Node2D = %Cheeks
+@onready var cheek_r: Sprite2D = %CheekR
+@onready var cheek_l: Sprite2D = %CheekL
 
-@onready var nose: FacePart = %Nose
+
+@onready var nose: Node2D = %Nose
 @onready var mouth: Mouth = %Mouth
-@onready var ear_r: FacePart = %EarR
-@onready var ear_l: FacePart = %EarL
+@onready var ear_r: Node2D = %EarR
+@onready var ear_l: Node2D = %EarL
 @onready var head = %Head
 @onready var blink_timer: Timer = %BlinkTimer
 @onready var eye_tween: Tween
 
 var _appeareance: Appearance
-var is_free_look: bool
+
+var focal_point: Vector2 = Vector2.ZERO
 
 func apply_appearance(appearance: Appearance):
 	_appeareance = appearance
@@ -32,14 +36,13 @@ func apply_appearance(appearance: Appearance):
 	nose.texture = appearance.nose
 	eye_r.apply_appearance(appearance)
 	eye_l.apply_appearance(appearance)
-
-func _process(_delta: float) -> void:
-	if is_free_look:
-		set_focal_point(get_global_mouse_position())
+	cheek_l.modulate = Color.WHITE * appearance.cheek_darkness
+	cheek_r.modulate = Color.WHITE * appearance.cheek_darkness
 
 func set_focal_point(point: Vector2):
 	eye_r.focal_point = point
 	eye_l.focal_point = point
+	focal_point = point
 
 func squint():
 	pause_blink()
@@ -50,6 +53,20 @@ func squint():
 	eye_tween.tween_property(eye_r, "lid_gap_upper", 2.0, .1)
 	eye_tween.set_parallel(false)
 	eye_tween.tween_callback(resume_blink)
+
+func set_lid(lid: float):
+	eye_l.lid_gap_lower = lid
+	eye_r.lid_gap_lower = lid
+	eye_l.lid_gap_upper = lid
+	eye_r.lid_gap_upper = lid
+
+func set_lit_gap_lower(lower: float):
+	eye_l.lid_gap_lower = lower
+	eye_r.lid_gap_lower = lower
+
+func set_lid_gap_upper(upper: float):
+	eye_l.lid_gap_upper = upper
+	eye_r.lid_gap_upper = upper
 
 func pause_blink():
 	blink_timer.paused = true

@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://dum5fde158akc" path="res://interface/suspect.gd" id="1_t7i0p"]
 [ext_resource type="PackedScene" uid="uid://401m82415u77" path="res://interface/body.tscn" id="2_ppdun"]
 [ext_resource type="PackedScene" uid="uid://cvteitlb0lvqu" path="res://interface/head.tscn" id="3_6qx5v"]
+[ext_resource type="PackedScene" uid="uid://chhq0c5hk154j" path="res://interface/state/state_machine.tscn" id="4_ppdun"]
+[ext_resource type="Script" uid="uid://4ml1uht3tkka" path="res://interface/state/idle.gd" id="5_6qx5v"]
+
+[sub_resource type="Resource" id="Resource_ppdun"]
+script = ExtResource("5_6qx5v")
+metadata/_custom_type_script = "uid://4ml1uht3tkka"
 
 [node name="Suspect" type="Node2D" unique_id=1999595215]
 script = ExtResource("1_t7i0p")
@@ -13,3 +19,8 @@ unique_name_in_owner = true
 [node name="Head" parent="Body" unique_id=1211529537 instance=ExtResource("3_6qx5v")]
 unique_name_in_owner = true
 position = Vector2(-3, -281)
+
+[node name="SuspectState" parent="." unique_id=79963160 node_paths=PackedStringArray("sus") instance=ExtResource("4_ppdun")]
+unique_name_in_owner = true
+sus = NodePath("..")
+idle_state = SubResource("Resource_ppdun")

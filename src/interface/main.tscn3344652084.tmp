@@ -1,0 +1,231 @@
+[gd_scene format=3 uid="uid://cgrejd4v5ywd3"]
+
+[ext_resource type="Script" uid="uid://736gp2f48fi7" path="res://interface/main.gd" id="1_loxbi"]
+[ext_resource type="Texture2D" uid="uid://cldc5j0of2ebi" path="res://assets/img/background_lineup.png" id="2_8pnea"]
+[ext_resource type="Resource" uid="uid://c6b57keyak0y5" path="res://data/appearance_variations.tres" id="2_l14rc"]
+[ext_resource type="PackedScene" uid="uid://cy3hql7hrfrm5" path="res://interface/character_creation.tscn" id="3_spusx"]
+[ext_resource type="Script" uid="uid://by7c6dff768id" path="res://system/tell_variations.gd" id="3_xq1bj"]
+[ext_resource type="Texture2D" uid="uid://bm5c5ijvmgakx" path="res://assets/img/wall-tile.png" id="4_dyb18"]
+[ext_resource type="PackedScene" uid="uid://cqc5rqri2mg4c" path="res://interface/focus_ui.tscn" id="4_frosj"]
+[ext_resource type="Script" uid="uid://5lehi31tm2a8" path="res://system/tells/blush_cheeks.gd" id="5_4c1bg"]
+[ext_resource type="PackedScene" uid="uid://nt5v8iqch6ay" path="res://interface/spotlight.tscn" id="5_bab4p"]
+[ext_resource type="Script" uid="uid://dhf585dkb4hav" path="res://system/tells/blush_ears.gd" id="6_4ftix"]
+[ext_resource type="Script" uid="uid://dpdtdmp3x1vf5" path="res://system/profile.gd" id="6_rirh5"]
+[ext_resource type="Script" uid="uid://cc4pcw8jiuueo" path="res://system/tells/blush_face.gd" id="7_mxn5q"]
+[ext_resource type="Script" uid="uid://dssgm41f4i7vy" path="res://system/tell.gd" id="7_spusx"]
+[ext_resource type="Script" uid="uid://bp074caeqs8t4" path="res://system/tells/blush_nose.gd" id="8_wufmn"]
+[ext_resource type="Script" uid="uid://4exymvm0nlu8" path="res://system/tells/cry.gd" id="9_0gtx0"]
+[ext_resource type="PackedScene" uid="uid://bjjo17a3usjs6" path="res://interface/suspect_back.tscn" id="9_d0hba"]
+[ext_resource type="Script" uid="uid://4cnh3xgysobb" path="res://system/tells/ear_sweat.gd" id="10_4lvvb"]
+[ext_resource type="PackedScene" uid="uid://603dforjdjd4" path="res://interface/detective.tscn" id="11_xq1bj"]
+[ext_resource type="Script" uid="uid://ndgqog47aw8k" path="res://system/tells/face_sweat.gd" id="11_y7o33"]
+
+[sub_resource type="Resource" id="Resource_dm2nd"]
+script = ExtResource("5_4c1bg")
+metadata/_custom_type_script = "uid://5lehi31tm2a8"
+
+[sub_resource type="Resource" id="Resource_aoua1"]
+script = ExtResource("6_4ftix")
+metadata/_custom_type_script = "uid://dhf585dkb4hav"
+
+[sub_resource type="Resource" id="Resource_yc5a3"]
+script = ExtResource("7_mxn5q")
+metadata/_custom_type_script = "uid://cc4pcw8jiuueo"
+
+[sub_resource type="Resource" id="Resource_i1gcu"]
+script = ExtResource("8_wufmn")
+metadata/_custom_type_script = "uid://bp074caeqs8t4"
+
+[sub_resource type="Resource" id="Resource_tmani"]
+script = ExtResource("9_0gtx0")
+metadata/_custom_type_script = "uid://4exymvm0nlu8"
+
+[sub_resource type="Resource" id="Resource_qouwn"]
+script = ExtResource("10_4lvvb")
+metadata/_custom_type_script = "uid://4cnh3xgysobb"
+
+[sub_resource type="Resource" id="Resource_57pg6"]
+script = ExtResource("11_y7o33")
+metadata/_custom_type_script = "uid://ndgqog47aw8k"
+
+[sub_resource type="Resource" id="Resource_frosj"]
+script = ExtResource("3_xq1bj")
+tells = Array[ExtResource("7_spusx")]([SubResource("Resource_dm2nd"), SubResource("Resource_aoua1"), SubResource("Resource_yc5a3"), SubResource("Resource_i1gcu"), SubResource("Resource_tmani"), SubResource("Resource_qouwn"), SubResource("Resource_57pg6")])
+metadata/_custom_type_script = "uid://by7c6dff768id"
+
+[sub_resource type="Resource" id="Resource_ipgly"]
+script = ExtResource("6_rirh5")
+metadata/_custom_type_script = "uid://dpdtdmp3x1vf5"
+
+[node name="Main" type="Node2D" unique_id=199121168]
+script = ExtResource("1_loxbi")
+character_variations = ExtResource("2_l14rc")
+tells_variations = SubResource("Resource_frosj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=657149999]
+
+[node name="CharacterCreation" parent="CanvasLayer" unique_id=1914878429 instance=ExtResource("3_spusx")]
+
+[node name="FocusUI" parent="CanvasLayer" unique_id=1955541177 instance=ExtResource("4_frosj")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Background" type="TextureRect" parent="." unique_id=1850055676]
+modulate = Color(0.49354547, 0.49354553, 0.49354553, 1)
+texture_filter = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -18.0
+offset_right = 1297.0
+offset_bottom = 483.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_8pnea")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Suspects" type="Node2D" parent="Background" unique_id=1479798815]
+unique_name_in_owner = true
+position = Vector2(16, 18)
+
+[node name="Spotlight" parent="Background" unique_id=1598887375 instance=ExtResource("5_bab4p")]
+unique_name_in_owner = true
+position = Vector2(141, 490)
+
+[node name="LineupPos" type="Node2D" parent="." unique_id=692191331]
+
+[node name="SuspectPos" type="Node2D" parent="LineupPos" unique_id=915520473]
+position = Vector2(186, 481)
+
+[node name="SuspectPos2" type="Node2D" parent="LineupPos" unique_id=2138909803]
+position = Vector2(336, 481)
+
+[node name="SuspectPos3" type="Node2D" parent="LineupPos" unique_id=133676228]
+position = Vector2(486, 481)
+
+[node name="SuspectPos4" type="Node2D" parent="LineupPos" unique_id=880317577]
+position = Vector2(636, 481)
+
+[node name="SuspectPos5" type="Node2D" parent="LineupPos" unique_id=330121167]
+position = Vector2(786, 481)
+
+[node name="SuspectPos6" type="Node2D" parent="LineupPos" unique_id=20528889]
+position = Vector2(936, 481)
+
+[node name="SuspectPos7" type="Node2D" parent="LineupPos" unique_id=1659452097]
+position = Vector2(1086, 481)
+
+[node name="DetectiveRoom" type="Node2D" parent="." unique_id=1439157779]
+light_mask = 0
+
+[node name="WallLeft" type="TextureRect" parent="DetectiveRoom" unique_id=301172711]
+light_mask = 0
+texture_filter = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -122.0
+offset_top = -18.0
+offset_right = 64.0
+offset_bottom = 748.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_dyb18")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="WallRight" type="TextureRect" parent="DetectiveRoom" unique_id=124891343]
+light_mask = 0
+texture_filter = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1220.0
+offset_top = -18.0
+offset_right = 1456.0
+offset_bottom = 748.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_dyb18")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="WallTop" type="TextureRect" parent="DetectiveRoom" unique_id=75091938]
+light_mask = 0
+texture_filter = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -18.0
+offset_right = 1306.0
+offset_bottom = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_dyb18")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Detective_target_pos" type="Node2D" parent="DetectiveRoom" unique_id=815131624]
+unique_name_in_owner = true
+position = Vector2(546, 791)
+scale = Vector2(1.72, 1.72)
+
+[node name="DetectiveReflection" parent="DetectiveRoom" unique_id=1999595215 instance=ExtResource("11_xq1bj")]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.3764706)
+position = Vector2(-683.00006, 791)
+scale = Vector2(1.72, 1.72)
+suspect_name = "Detective"
+profile = SubResource("Resource_ipgly")
+
+[node name="WallBottom" type="TextureRect" parent="DetectiveRoom" unique_id=1614852558]
+light_mask = 0
+texture_filter = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -121.0
+offset_top = 451.0
+offset_right = 1447.0
+offset_bottom = 813.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_dyb18")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Window" type="ColorRect" parent="DetectiveRoom" unique_id=1886969717]
+light_mask = 0
+offset_left = 63.0
+offset_top = 97.0
+offset_right = 1220.0
+offset_bottom = 521.0
+mouse_filter = 2
+color = Color(0.3764706, 0.3764706, 0.3764706, 0.28235295)
+metadata/_edit_lock_ = true
+
+[node name="DetectiveBack_target_pos" type="Node2D" parent="DetectiveRoom" unique_id=856791579]
+unique_name_in_owner = true
+position = Vector2(396, 1055)
+scale = Vector2(2, 2)
+
+[node name="DetectiveBack" parent="DetectiveRoom" unique_id=2016354638 instance=ExtResource("9_d0hba")]
+unique_name_in_owner = true
+position = Vector2(-833, 1055)
+scale = Vector2(2, 2)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1832097125]
+unique_name_in_owner = true
+position = Vector2(640, 360)
+
+[connection signal="appearance_selected" from="CanvasLayer/CharacterCreation" to="." method="_on_character_creation_appearance_selected"]
+[connection signal="cancel" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_cancel"]
+[connection signal="gui_input" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_gui_input"]

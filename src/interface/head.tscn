@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://ykpdfyegy7qn" path="res://interface/head.gd" id="1_xqv0v"]
 [ext_resource type="Texture2D" uid="uid://b3a7vhdw6tqqv" path="res://assets/img/nose_1.png" id="2_xqv0v"]
 [ext_resource type="Texture2D" uid="uid://crm3nfv73fqeh" path="res://assets/img/drop.png" id="3_aoua1"]
-[ext_resource type="Script" uid="uid://dxa2eotmwf04p" path="res://interface/face_part.gd" id="3_dm2nd"]
 [ext_resource type="Texture2D" uid="uid://bt5uibsmtlvm5" path="res://assets/img/mouth_a.png" id="4_aoua1"]
 [ext_resource type="Texture2D" uid="uid://dtro171okh4nt" path="res://assets/img/mouth_e.png" id="5_yc5a3"]
 [ext_resource type="Texture2D" uid="uid://bgsibp7cqg5d4" path="res://assets/img/mouth_f.png" id="6_i1gcu"]
@@ -51,13 +50,11 @@ animations = [{
 texture_filter = 3
 script = ExtResource("1_xqv0v")
 
-[node name="Head" type="Sprite2D" parent="." unique_id=2050438477 node_paths=PackedStringArray("sweat_particles")]
+[node name="Head" type="Sprite2D" parent="." unique_id=2050438477]
 unique_name_in_owner = true
 texture_filter = 3
 position = Vector2(2, 6)
 texture = ExtResource("1_jihge")
-script = ExtResource("3_dm2nd")
-sweat_particles = NodePath("Sweat")
 
 [node name="Sweat" type="CPUParticles2D" parent="Head" unique_id=2052495036]
 position = Vector2(-1, -41)
@@ -81,12 +78,10 @@ sprite_frames = SubResource("SpriteFrames_gwkry")
 frame = 2
 script = ExtResource("11_ixfgt")
 
-[node name="Nose" type="Sprite2D" parent="." unique_id=865731493 node_paths=PackedStringArray("sweat_particles")]
+[node name="Nose" type="Sprite2D" parent="." unique_id=865731493]
 unique_name_in_owner = true
 position = Vector2(2, 17)
 texture = ExtResource("2_xqv0v")
-script = ExtResource("3_dm2nd")
-sweat_particles = NodePath("Sweat")
 
 [node name="Sweat" type="CPUParticles2D" parent="Nose" unique_id=173494131]
 position = Vector2(1, 14)
@@ -103,13 +98,11 @@ color = Color(0.6156863, 0.9098039, 0.8627451, 1)
 hue_variation_min = -0.23
 hue_variation_max = 0.28
 
-[node name="EarR" type="Sprite2D" parent="." unique_id=1351620777 node_paths=PackedStringArray("sweat_particles")]
+[node name="EarR" type="Sprite2D" parent="." unique_id=1351620777]
 unique_name_in_owner = true
 texture_filter = 3
 position = Vector2(64, 0)
 texture = ExtResource("12_icn7e")
-script = ExtResource("3_dm2nd")
-sweat_particles = NodePath("Sweat")
 
 [node name="Sweat" type="CPUParticles2D" parent="EarR" unique_id=2082237220]
 position = Vector2(-9, 0)
@@ -126,14 +119,12 @@ color = Color(0.6156863, 0.9098039, 0.8627451, 1)
 hue_variation_min = -0.23
 hue_variation_max = 0.28
 
-[node name="EarL" type="Sprite2D" parent="." unique_id=1127784099 node_paths=PackedStringArray("sweat_particles")]
+[node name="EarL" type="Sprite2D" parent="." unique_id=1127784099]
 unique_name_in_owner = true
 texture_filter = 3
 position = Vector2(-60, 0)
 texture = ExtResource("12_icn7e")
 flip_h = true
-script = ExtResource("3_dm2nd")
-sweat_particles = NodePath("Sweat")
 
 [node name="Sweat" type="CPUParticles2D" parent="EarL" unique_id=2028660218]
 position = Vector2(10, 0)
@@ -150,11 +141,8 @@ color = Color(0.6156863, 0.9098039, 0.8627451, 1)
 hue_variation_min = -0.23
 hue_variation_max = 0.28
 
-[node name="Eyes" type="Node2D" parent="." unique_id=1930801373 node_paths=PackedStringArray("sweat_particles", "head")]
+[node name="Eyes" type="Node2D" parent="." unique_id=1930801373]
 unique_name_in_owner = true
-script = ExtResource("3_dm2nd")
-sweat_particles = NodePath("Sweat")
-head = NodePath("..")
 
 [node name="EyeR" parent="Eyes" unique_id=1449849314 instance=ExtResource("13_cdgoc")]
 unique_name_in_owner = true
@@ -192,18 +180,15 @@ texture = ExtResource("15_xqv0v")
 
 [node name="Cheeks" type="Node2D" parent="." unique_id=1939163318]
 unique_name_in_owner = true
-script = ExtResource("3_dm2nd")
 
 [node name="CheekR" type="Sprite2D" parent="Cheeks" unique_id=1864260051]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0)
 position = Vector2(25, 30)
 scale = Vector2(0.365, 0.365)
 texture = ExtResource("16_dm2nd")
 
 [node name="CheekL" type="Sprite2D" parent="Cheeks" unique_id=452186776]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0)
 position = Vector2(-25.999996, 30)
 scale = Vector2(0.365, 0.365)
 texture = ExtResource("16_dm2nd")

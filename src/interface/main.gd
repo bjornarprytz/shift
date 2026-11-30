@@ -7,6 +7,7 @@ extends Node2D
 
 @export var suspect_count: int = 7
 @export var character_variations: AppearanceVariations
+@export var tells_variations: TellVariations
 
 @onready var suspects: Node2D = %Suspects
 @onready var lineup_pos: Node2D = $LineupPos
@@ -58,7 +59,7 @@ func _load_suspects() -> Array[Suspect]:
 		suspects.add_child(new_sus)
 		new_sus.position = (Vector2.LEFT * 700) + (Vector2.LEFT * 150.0 * i) + (Vector2.DOWN * 500.0)
 		new_sus.apply_appearance(character_variations.create_random_appearance())
-		new_sus.head.is_free_look = true
+		new_sus.profile.tells = tells_variations.create_random(3, 5)
 		new_sus.focus.connect(_on_focus_changed)
 		s.push_back(new_sus)
 		i += 1
@@ -83,8 +84,6 @@ func _get_lineup_pos() -> Array[Node2D]:
 
 func _ready() -> void:
 	_load_suspects()
-	
-	detective.head.is_free_look = true
 
 func _on_left_button_pressed() -> void:
 	print("Pressed left button")
