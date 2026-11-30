@@ -34,7 +34,20 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="TellsList" type="VBoxContainer" parent="MarginContainer" unique_id=777432912]
+[node name="Overlist" type="VBoxContainer" parent="MarginContainer" unique_id=1897289381]
+layout_mode = 2
+alignment = 2
+
+[node name="Title" type="RichTextLabel" parent="MarginContainer/Overlist" unique_id=1504416216]
+layout_mode = 2
+text = "Suspect Tells:"
+fit_content = true
+autowrap_mode = 0
+
+[node name="TellsList" type="VBoxContainer" parent="MarginContainer/Overlist" unique_id=777432912]
 unique_name_in_owner = true
 layout_mode = 2
 alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Overlist/TellsList" unique_id=676060677]
+layout_mode = 2

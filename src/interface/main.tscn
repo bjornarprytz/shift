@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://603dforjdjd4" path="res://interface/detective.tscn" id="11_xq1bj"]
 [ext_resource type="Script" uid="uid://ndgqog47aw8k" path="res://system/tells/face_sweat.gd" id="11_y7o33"]
 [ext_resource type="Script" uid="uid://b8atpwja671sg" path="res://system/tells/cross_eyed.gd" id="12_4ftix"]
+[ext_resource type="AudioStream" uid="uid://dylyjtfofpmhp" path="res://assets/audio/Shifty lineup.wav" id="21_mxn5q"]
 
 [sub_resource type="Resource" id="Resource_dm2nd"]
 script = ExtResource("5_4c1bg")
@@ -252,6 +253,10 @@ scale = Vector2(2, 2)
 [node name="Camera" type="Camera2D" parent="." unique_id=1832097125]
 unique_name_in_owner = true
 position = Vector2(640, 360)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1206228221]
+stream = ExtResource("21_mxn5q")
+autoplay = true
 
 [connection signal="appearance_selected" from="CanvasLayer/CharacterCreation" to="." method="_on_character_creation_appearance_selected"]
 [connection signal="cancel" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_cancel"]
