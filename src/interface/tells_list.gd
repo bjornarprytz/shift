@@ -12,7 +12,7 @@ func clear():
 func add_tell(tell: Tell):
 	var item = tell_item_factory.instantiate() as TellItem
 	
-	item.text = tell.to_string()
+	item.text = tell.describe()
 	
 	tells_list.add_child(item)
 	

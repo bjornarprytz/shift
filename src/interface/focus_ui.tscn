@@ -14,6 +14,7 @@ mouse_filter = 2
 script = ExtResource("1_8b06l")
 
 [node name="LineEdit" type="LineEdit" parent="." unique_id=1570621568]
+visible = false
 layout_mode = 0
 offset_right = 926.0
 offset_bottom = 44.0
@@ -32,3 +33,17 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 0
+
+[node name="Button" type="Button" parent="." unique_id=1339834289]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_right = 45.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_type_variation = &"Primary_Button"
+text = "Shift blame"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

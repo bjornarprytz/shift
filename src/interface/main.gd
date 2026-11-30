@@ -18,6 +18,8 @@ extends Node2D
 @onready var detective_back_target_pos: Node2D = %DetectiveBack_target_pos
 
 @onready var focus_ui: FocusUI = %FocusUI
+@onready var victory_ui: PanelContainer = %Victory
+@onready var victory_label: RichTextLabel = %Label
 
 var focus_tween: Tween
 
@@ -84,6 +86,11 @@ func _get_lineup_pos() -> Array[Node2D]:
 
 func _ready() -> void:
 	_load_suspects()
+	Events.game_over.connect(_on_game_over)
+
+func _on_game_over(win: bool):
+	victory_ui.show()
+	victory_label.text = "WIN!" if win else "Oh no!"
 
 func _on_left_button_pressed() -> void:
 	print("Pressed left button")
@@ -125,3 +132,10 @@ func _on_focus_ui_gui_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("ui_cancel")):
 		print("Cancel")
 		_on_focus_changed(null)
+
+
+func _on_focus_ui_convict(sus: Suspect) -> void:
+	if (sus == guilty):
+		Events.game_over.emit(true)
+	else:
+		Events.game_over.emit(false)
