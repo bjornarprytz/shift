@@ -20,13 +20,10 @@ func tells_match(other: Profile) -> float:
 	var total = tells.size()
 
 	for ot in other.tells:
-		var hit = false
 		for mt in tells:
 			if mt.describe() == ot.describe():
-				hit = true
-				break
-			if hit:
 				matches += 1
+				break
 	
 	return matches / total
 	
