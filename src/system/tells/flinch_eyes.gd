@@ -42,5 +42,7 @@ func conceal(sus: Suspect):
 		tween.kill()
 	tweens.clear()
 
+    sus.say("f")
+
 func describe() -> String:
 	return "Flinching eyes"
