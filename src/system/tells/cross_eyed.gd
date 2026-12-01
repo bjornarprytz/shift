@@ -15,7 +15,7 @@ func reveal(sus: Suspect):
 
 func conceal(sus: Suspect):
 	for tween in tweens:
-		tween.kill()
+		tween.stop()
 	tweens.clear()
 
 func describe() -> String:

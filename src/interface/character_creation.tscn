@@ -9,7 +9,7 @@ self_modulate = Color(1, 1, 1, 0.654902)
 offset_left = 286.0
 offset_top = 56.0
 offset_right = 994.0
-offset_bottom = 669.0
+offset_bottom = 639.0
 mouse_filter = 2
 script = ExtResource("1_pvti2")
 variations = ExtResource("2_iq216")
@@ -43,7 +43,7 @@ mouse_filter = 2
 
 [node name="Preview" parent="VBoxContainer/HBoxContainer2" unique_id=1432773387 instance=ExtResource("2_pvti2")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 350)
+custom_minimum_size = Vector2(280, 320)
 layout_mode = 2
 
 [node name="Control3" type="Control" parent="VBoxContainer/HBoxContainer2" unique_id=1369202513]

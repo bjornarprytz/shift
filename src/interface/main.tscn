@@ -76,6 +76,8 @@ tells_variations = SubResource("Resource_frosj")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=657149999]
 
 [node name="CharacterCreation" parent="CanvasLayer" unique_id=1914878429 instance=ExtResource("3_spusx")]
+offset_top = 128.0
+offset_bottom = 711.0
 
 [node name="FocusUI" parent="CanvasLayer" unique_id=1955541177 instance=ExtResource("4_frosj")]
 unique_name_in_owner = true
@@ -280,12 +282,11 @@ metadata/_edit_lock_ = true
 [node name="Window" type="ColorRect" parent="DetectiveRoom" unique_id=1886969717]
 light_mask = 0
 offset_left = 63.0
-offset_top = 97.0
+offset_top = 128.0
 offset_right = 1220.0
 offset_bottom = 521.0
 mouse_filter = 2
 color = Color(0.3764706, 0.3764706, 0.3764706, 0.28235295)
-metadata/_edit_lock_ = true
 
 [node name="DetectiveBack_target_pos" type="Node2D" parent="DetectiveRoom" unique_id=856791579]
 unique_name_in_owner = true

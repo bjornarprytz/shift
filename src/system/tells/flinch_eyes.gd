@@ -39,10 +39,10 @@ func reveal(sus: Suspect):
 
 func conceal(sus: Suspect):
 	for tween in tweens:
-		tween.kill()
+		tween.stop()
 	tweens.clear()
 
-    sus.say("f")
+	sus.say("f")
 
 func describe() -> String:
 	return "Flinching eyes"
