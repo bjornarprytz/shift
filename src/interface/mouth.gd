@@ -10,7 +10,7 @@ func stop_tell(tell: Tell):
 func enounciate(letter: String):
 	assert (letter.length() == 1)
 	
-	match(letter):
+	match(letter.to_lower()):
 		"a":
 			frame = 0
 		"e":

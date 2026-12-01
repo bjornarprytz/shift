@@ -35,7 +35,7 @@ func reveal(sus: Suspect):
 		eye_tween.set_parallel(false)
 		eye_tween.tween_interval(randf_range(.69, 1.69))
 	
-	sus.say("F")
+	sus.say("y")
 
 func conceal(sus: Suspect):
 	for tween in tweens:
