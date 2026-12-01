@@ -21,6 +21,7 @@ offset_bottom = 44.0
 
 [node name="TellsList" parent="." unique_id=777432912 instance=ExtResource("2_vfagg")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

@@ -66,7 +66,7 @@ func _load_suspects() -> Array[Suspect]:
 		s.push_back(new_sus)
 		i += 1
 	
-	guilty = s.pick_random()
+	guilty = detective
 	
 	return s
 
@@ -88,9 +88,9 @@ func _ready() -> void:
 	_load_suspects()
 	Events.game_over.connect(_on_game_over)
 
-func _on_game_over(win: bool):
+func _on_game_over(match_percent: float):
 	victory_ui.show()
-	victory_label.text = "WIN!" if win else "Oh no!"
+	victory_label.text = "%f%% change of escaping justice!" % match_percent
 
 func _on_left_button_pressed() -> void:
 	print("Pressed left button")
@@ -108,6 +108,8 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 func _on_character_creation_appearance_selected(appearance: Appearance) -> void:
 	detective.apply_appearance(appearance)
 	detective_back.apply_appearance(appearance)
+	detective.profile.tells = tells_variations.create_random(5, 5)
+	detective.suspect_state.push_state(RevealTellsState.new())
 	_action_scene()
 
 func _suspects_enter():
@@ -135,7 +137,17 @@ func _on_focus_ui_gui_input(event: InputEvent) -> void:
 
 
 func _on_focus_ui_convict(sus: Suspect) -> void:
-	if (sus == guilty):
-		Events.game_over.emit(true)
-	else:
-		Events.game_over.emit(false)
+	Events.game_over.emit(guilty.profile.tells_match(sus.profile))
+
+var detective_tween: Tween
+
+func _on_detective_hover_mouse_entered() -> void:
+	detective_tween = create_tween()
+	detective_tween.tween_property(detective, "modulate:a", 1.0, .4)
+	print("entered")
+
+
+func _on_detective_hover_mouse_exited() -> void:
+	detective_tween = create_tween()
+	detective_tween.tween_property(detective, "modulate:a", .4, .4)
+	print("exited")

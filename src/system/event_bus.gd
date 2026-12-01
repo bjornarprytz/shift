@@ -4,4 +4,4 @@ extends Node
 
 # Add signals here for game-wide events. Access through the Events singleton
 
-signal game_over(win: bool)
+signal game_over(rate: float)

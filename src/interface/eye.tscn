@@ -24,6 +24,7 @@ offset_left = -18.0
 offset_top = -45.0
 offset_right = 35.0
 offset_bottom = -5.0
+mouse_filter = 2
 color = Color(0.7411765, 0.7411765, 0.7411765, 1)
 
 [node name="LowerLid" type="ColorRect" parent="EyeBall" unique_id=658355903]
@@ -32,6 +33,7 @@ offset_left = -20.0
 offset_top = 5.0
 offset_right = 33.0
 offset_bottom = 45.0
+mouse_filter = 2
 color = Color(0.7411765, 0.7411765, 0.7411765, 1)
 
 [node name="Brow" type="Sprite2D" parent="." unique_id=167363112]

@@ -90,13 +90,23 @@ offset_right = 101.0
 offset_bottom = 53.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Label" type="RichTextLabel" parent="CanvasLayer/Victory" unique_id=1308684964]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
 text = "Victory?"
 fit_content = true
 autowrap_mode = 0
+
+[node name="Detective hover" type="Control" parent="CanvasLayer" unique_id=64935727]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 478.0
+offset_top = 292.0
+offset_right = 690.0
+offset_bottom = 499.0
 
 [node name="Background" type="TextureRect" parent="." unique_id=1850055676]
 modulate = Color(0.49354547, 0.49354553, 0.49354553, 1)
@@ -192,7 +202,7 @@ anchor_bottom = 1.0
 offset_left = -16.0
 offset_top = -18.0
 offset_right = 1306.0
-offset_bottom = 97.0
+offset_bottom = 132.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -200,14 +210,25 @@ texture = ExtResource("4_dyb18")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
+[node name="Tutorial" type="RichTextLabel" parent="DetectiveRoom/WallTop" unique_id=1673692881]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 29.0
+offset_right = 1230.0
+offset_bottom = 137.0
+mouse_filter = 2
+bbcode_enabled = true
+text = "You're [color=red]guilty of a crime[/color], and there were witnesses. Your only chance at freedom is to [color=green]shift the blame[/color]. Identify the one that best [color=yellow]matches your tells[/color]. Look at yourself. Take a long hard look."
+fit_content = true
+
 [node name="Detective_target_pos" type="Node2D" parent="DetectiveRoom" unique_id=815131624]
 unique_name_in_owner = true
-position = Vector2(546, 791)
+position = Vector2(546, 876.99994)
 scale = Vector2(1.72, 1.72)
 
 [node name="DetectiveReflection" parent="DetectiveRoom" unique_id=1999595215 instance=ExtResource("11_xq1bj")]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.3764706)
+modulate = Color(1, 1, 1, 0.5294118)
 position = Vector2(-683.00006, 791)
 scale = Vector2(1.72, 1.72)
 suspect_name = "Detective"
@@ -220,7 +241,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -121.0
-offset_top = 451.0
+offset_top = 518.0
 offset_right = 1447.0
 offset_bottom = 813.0
 grow_horizontal = 2
@@ -262,3 +283,5 @@ autoplay = true
 [connection signal="cancel" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_cancel"]
 [connection signal="convict" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_convict"]
 [connection signal="gui_input" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_gui_input"]
+[connection signal="mouse_entered" from="CanvasLayer/Detective hover" to="." method="_on_detective_hover_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/Detective hover" to="." method="_on_detective_hover_mouse_exited"]
