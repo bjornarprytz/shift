@@ -7,8 +7,9 @@ func get_part() -> Tell.Part:
 	return Tell.Part.EXPRESSION
 
 func reveal(sus: Suspect):
-	var t = sus.head.eyes.create_tween()
-	t.tween_method(sus.head.set_focal_point, sus.head.focal_point, sus.head.eyes.global_position, 0.5)
+	var t = sus.head.eyes.create_tween().set_parallel()
+	t.tween_property(sus.head.eye_l, "focal_point:x", 200.0, 0.5).as_relative()
+	t.tween_property(sus.head.eye_r, "focal_point:x", -200.0, 0.5).as_relative()
 	tweens.append(t)
 	sus.say("O")
 

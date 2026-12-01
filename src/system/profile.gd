@@ -27,5 +27,13 @@ func tells_match(other: Profile) -> float:
 	
 	return matches / total
 	
-
+func tells_match_list(other: Profile) -> Array[Tell]:
+	var matches: Array[Tell] = []
+	for ot in other.tells:
+		for mt in tells:
+			if mt.describe() == ot.describe():
+				matches.append(mt)
+				break
+		
+	return matches
 	

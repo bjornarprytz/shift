@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://603dforjdjd4" path="res://interface/detective.tscn" id="11_xq1bj"]
 [ext_resource type="Script" uid="uid://ndgqog47aw8k" path="res://system/tells/face_sweat.gd" id="11_y7o33"]
 [ext_resource type="Script" uid="uid://b8atpwja671sg" path="res://system/tells/cross_eyed.gd" id="12_4ftix"]
+[ext_resource type="Script" uid="uid://pjkjof1v6kkf" path="res://system/tells/flinch_eyes.gd" id="13_wufmn"]
 [ext_resource type="AudioStream" uid="uid://dylyjtfofpmhp" path="res://assets/audio/Shifty lineup.wav" id="21_mxn5q"]
 
 [sub_resource type="Resource" id="Resource_dm2nd"]
@@ -54,9 +55,13 @@ metadata/_custom_type_script = "uid://ndgqog47aw8k"
 script = ExtResource("12_4ftix")
 metadata/_custom_type_script = "uid://b8atpwja671sg"
 
+[sub_resource type="Resource" id="Resource_0gtx0"]
+script = ExtResource("13_wufmn")
+metadata/_custom_type_script = "uid://pjkjof1v6kkf"
+
 [sub_resource type="Resource" id="Resource_frosj"]
 script = ExtResource("3_xq1bj")
-tells = Array[ExtResource("7_spusx")]([SubResource("Resource_dm2nd"), SubResource("Resource_aoua1"), SubResource("Resource_yc5a3"), SubResource("Resource_i1gcu"), SubResource("Resource_tmani"), SubResource("Resource_qouwn"), SubResource("Resource_57pg6"), SubResource("Resource_mxn5q")])
+tells = Array[ExtResource("7_spusx")]([SubResource("Resource_dm2nd"), SubResource("Resource_aoua1"), SubResource("Resource_yc5a3"), SubResource("Resource_i1gcu"), SubResource("Resource_tmani"), SubResource("Resource_qouwn"), SubResource("Resource_57pg6"), SubResource("Resource_mxn5q"), SubResource("Resource_0gtx0")])
 metadata/_custom_type_script = "uid://by7c6dff768id"
 
 [sub_resource type="Resource" id="Resource_ipgly"]
@@ -92,13 +97,34 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Label" type="RichTextLabel" parent="CanvasLayer/Victory" unique_id=1308684964]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Victory" unique_id=775479864]
+layout_mode = 2
+
+[node name="Explanation" type="RichTextLabel" parent="CanvasLayer/Victory/VBoxContainer" unique_id=811048150]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
+bbcode_enabled = true
 text = "Victory?"
 fit_content = true
 autowrap_mode = 0
+
+[node name="Label" type="RichTextLabel" parent="CanvasLayer/Victory/VBoxContainer" unique_id=1308684964]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "Victory?"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Control" type="Control" parent="CanvasLayer/Victory/VBoxContainer" unique_id=659316369]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/Victory/VBoxContainer" unique_id=114911943]
+layout_mode = 2
+text = "Next shift"
 
 [node name="Detective hover" type="Control" parent="CanvasLayer" unique_id=64935727]
 layout_mode = 3
@@ -283,5 +309,6 @@ autoplay = true
 [connection signal="cancel" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_cancel"]
 [connection signal="convict" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_convict"]
 [connection signal="gui_input" from="CanvasLayer/FocusUI" to="." method="_on_focus_ui_gui_input"]
+[connection signal="pressed" from="CanvasLayer/Victory/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="mouse_entered" from="CanvasLayer/Detective hover" to="." method="_on_detective_hover_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/Detective hover" to="." method="_on_detective_hover_mouse_exited"]

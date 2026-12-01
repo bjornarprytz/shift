@@ -20,6 +20,7 @@ extends Node2D
 @onready var focus_ui: FocusUI = %FocusUI
 @onready var victory_ui: PanelContainer = %Victory
 @onready var victory_label: RichTextLabel = %Label
+@onready var explanation_label: RichTextLabel = %Explanation
 
 var focus_tween: Tween
 
@@ -88,9 +89,11 @@ func _ready() -> void:
 	_load_suspects()
 	Events.game_over.connect(_on_game_over)
 
-func _on_game_over(match_percent: float):
+func _on_game_over(match_percent: float, matched: Array[Tell]):
 	victory_ui.show()
-	victory_label.text = "%f%% change of escaping justice!" % match_percent
+	
+	explanation_label.text = "You matched: %d tells" % matched.size()
+	victory_label.text = "[color=yellow]%.2f%%[/color] change of escaping justice!" % (match_percent * 100)
 
 func _on_left_button_pressed() -> void:
 	print("Pressed left button")
@@ -137,7 +140,7 @@ func _on_focus_ui_gui_input(event: InputEvent) -> void:
 
 
 func _on_focus_ui_convict(sus: Suspect) -> void:
-	Events.game_over.emit(guilty.profile.tells_match(sus.profile))
+	Events.game_over.emit(guilty.profile.tells_match(sus.profile), guilty.profile.tells_match_list(sus.profile))
 
 var detective_tween: Tween
 
@@ -151,3 +154,7 @@ func _on_detective_hover_mouse_exited() -> void:
 	detective_tween = create_tween()
 	detective_tween.tween_property(detective, "modulate:a", .4, .4)
 	print("exited")
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://interface/main.tscn")
